@@ -7,4 +7,5 @@ const router = express.Router();
 router.post("/", registerFIR);
 router.get("/fetchFIR", isOfficer, fetchFIRs);
 router.get("/fetch-my-fir", fetchMyFir)
+
 export default router;
