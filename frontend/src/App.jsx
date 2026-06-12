@@ -4,15 +4,15 @@ import HomePage from "./pages/HomePage/HomePage.jsx";
 import FIRRegistration from "./components/RegisterFIR/RegisterFIR.jsx";
 import LoginPage from "./pages/LoginPage/LoginPage.jsx";
 import { useSelector, useDispatch } from "react-redux";
-import OfficerLoginPage from "./pages/OfficerLoginPage/OfficerLoginPage";
-import FIRList from "./pages/FetchFIRs";
-import FAQs from "./components/FAQS/FAQS";
-import IPCDetails from "./components/IPCs/IPCDetails";
+import OfficerLoginPage from "./pages/OfficerLoginPage/OfficerLoginPage.jsx";
+import FIRList from "./pages/FetchFIRs.jsx";
+import FAQs from "./components/FAQS/FAQS.jsx";
+import IPCDetails from "./components/IPCs/IPCDetails.jsx";
 import { ToastContainer, toast } from "react-toastify";
-import { hideToast } from "./redux/slices/storeJwt/toastSlice"; // Import hideToast action
+import { hideToast } from "./redux/slices/storeJwt/toastSlice.js"; // Import hideToast action
 import "react-toastify/dist/ReactToastify.css";
 import { useEffect } from "react";
-import MyFirs from "./components/MyFirs/MyFirs";
+import MyFirs from "./components/MyFirs/MyFirs.jsx";
 
 function App() {
   const dispatch = useDispatch();

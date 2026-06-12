@@ -1,37 +1,41 @@
-// store.js
-import { configureStore, combineReducers } from '@reduxjs/toolkit';
-import jwtReducer from './slices/storeJwt/storeJwt'; // Import the reducer
-import { persistStore, persistReducer } from 'redux-persist';
-import storage from 'redux-persist/lib/storage'; // Uses localStorage
-import toastReducer from './slices/storeJwt/toastSlice'; // Import the toastReducer
-// import { persistStore, persistReducer } from 'redux-persist';
-// import storage from 'redux-persist/lib/storage'; // Uses localStorage
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
+import jwtReducer from "./slices/storeJwt/storeJwt";
+import toastReducer from "./slices/storeJwt/toastSlice";
 
-// Combine all reducers
+import {
+  persistStore,
+  persistReducer,
+  FLUSH,
+  REHYDRATE,
+  PAUSE,
+  PERSIST,
+  PURGE,
+  REGISTER,
+} from "redux-persist";
+
+import storage from "redux-persist/lib/storage";
+
 const rootReducer = combineReducers({
-    auth: jwtReducer, // Reducer for authentication
-    toast: toastReducer, // Reducer for toast notifications
+  auth: jwtReducer,
+  toast: toastReducer,
 });
 
-// Persist configuration
 const persistConfig = {
-    key: 'root',
-    storage,
+  key: "root",
+  storage,
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
-// export const store = configureStore({
-//     reducer: {
-//         auth: jwtReducer, // Use the reducer here
-//     },
-// });
-
-
 const store = configureStore({
-    reducer: persistedReducer,
+  reducer: persistedReducer,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+      },
+    }),
 });
 
 export const persistor = persistStore(store);
 export default store;
-

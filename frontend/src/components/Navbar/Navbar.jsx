@@ -9,6 +9,7 @@ import LogoutButton from "../LogoutButton";
 import User from "../UserLogoAndName/User";
 import { useNavigate } from "react-router-dom";
 import "./Navbar.css";
+import faviconImg from "../../assets/favicon-img.png";
 
 function Navbar() {
   const navigate = useNavigate();
@@ -44,7 +45,7 @@ function Navbar() {
       >
         <Box
           component="img"
-          src={require("../../assets/favicon-img.png")}
+          src={faviconImg}
           // src="https://images.pexels.com/photos/5669602/pexels-photo-5669602.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
           alt="Example"
           sx={{
@@ -172,11 +173,10 @@ function Navbar() {
             </Fab>
           </Button>
         )}
-
-        <LogoutButton />
       </Box>
       <Box>
-        <User />
+        <LogoutButton />
+        {/* <User /> */}
       </Box>
     </Box>
   );

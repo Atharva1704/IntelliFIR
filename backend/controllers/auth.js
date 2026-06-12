@@ -1,59 +1,54 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
+import logger from "../utils/logger.js";
 
 // Register User
 
 export const register = async (req, res) => {
-    try {
-        const {
-            firstName,
-            lastName,
-            email,
-            password
-        } = req.body;
+  try {
+    const { firstName, lastName, email, password } = req.body;
 
-        const saltRounds = 10;
-        const salt = await bcrypt.genSalt(saltRounds);
-        const passwordHash = await bcrypt.hash(password, salt);
+    const saltRounds = 10;
+    const salt = await bcrypt.genSalt(saltRounds);
+    const passwordHash = await bcrypt.hash(password, salt);
 
-        const newUser = new User({
-            firstName,
-            lastName,
-            email,
-            password: passwordHash,
-        });
+    const newUser = new User({
+      firstName,
+      lastName,
+      email,
+      password: passwordHash,
+    });
 
-        const savedUser = await newUser.save();
+    const savedUser = await newUser.save();
 
-        res.status(201).json(savedUser);
-
-    } catch (err) {
-        res.status(500).json({ error: err.message, msg: "error in registering" });
-    }
-}
+    res.status(201).json(savedUser);
+  } catch (err) {
+    res.status(500).json({ error: err.message, msg: "error in registering" });
+  }
+};
 
 // Login
 
 export const login = async (req, res) => {
-    try {
-        const { email, password } = req.body;
+  try {
+    const { email, password } = req.body;
 
-        const user = await User.findOne({ email: email });
+    logger.info({ reqs: req.body });
 
-        if (!user) return res.status(400).json({ msg: "User does not exist" });
+    const user = await User.findOne({ email: email });
 
-        const isMatch = await bcrypt.compare(password, user.password);
+    if (!user) return res.status(400).json({ msg: "User does not exist" });
 
-        if (!isMatch) return res.status(400).json({ msg: "Password doesnt match" });
+    const isMatch = await bcrypt.compare(password, user.password);
 
-        const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET);
+    if (!isMatch) return res.status(400).json({ msg: "Password doesnt match" });
 
-        delete user.password;
-        res.status(200).json({ token, user });
+    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET);
 
-    }
-    catch (err) {
-        res.status(500).json({ error: err.message })
-    }
-}
+    delete user.password;
+    res.status(200).json({ token, user });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};

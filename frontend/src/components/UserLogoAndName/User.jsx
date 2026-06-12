@@ -14,11 +14,13 @@ const User = () => {
   return (
     <div className="user-name">
       <div className="user-details">
-              <i class="fa-solid fa-user"></i>
-              
-        {/* <h2 className='user-full-name'>{user.firstName} {user.lastName}</h2> */}
+        <i class="fa-solid fa-user"></i>
+
+        <h2 className="user-full-name">
+          {user.firstName} {user.lastName}
+        </h2>
       </div>
-      {/* <h3>{user.email}</h3> */}
+      <h3>{user.email}</h3>
     </div>
   );
 };
