@@ -26,9 +26,7 @@ const LoginOfficer = () => {
     }),
     onSubmit: async (values, { resetForm }) => {
       try {
-        const response = await officerLogin(values);
-
-        const { userOfficer, token } = response.data;
+        const { userOfficer, token } = await officerLogin(values);
 
         // Save the officer details and token to Redux
         dispatch(setOfficerLogin({ user: userOfficer, token }));
@@ -66,9 +64,9 @@ const LoginOfficer = () => {
 
   return (
     <div style={{ width: "20vw", margin: "auto", padding: "20px" }}>
-      <Typography variant="h4" align="center" gutterBottom>
+      <h1 className="text-gray-800 text-center text-3xl mt-4 mb-6">
         Login Officer
-      </Typography>
+      </h1>
       <form onSubmit={formik.handleSubmit}>
         <div style={{ marginBottom: "20px" }}>
           <TextField

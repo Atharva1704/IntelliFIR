@@ -90,29 +90,26 @@ const FIRRegistration = () => {
       );
 
       try {
-        const response = await createFir(JSON.stringify(requestData));
+        const response = await createFir(requestData);
 
-        if (response.ok) {
-          dispatch(
-            showToast({
-              message: "FIR Registered Successfully!",
-              type: "success",
-            })
-          );
-          resetForm();
-        } else {
-          const error = await response.json();
-          dispatch(
-            showToast({
-              message: error.message || "Failed to register FIR.",
-              type: "error",
-            })
-          );
-        }
-      } catch (err) {
+        console.log("res create fir", response);
+
         dispatch(
           showToast({
-            message: "Error submitting FIR. Please try again later.",
+            message: "FIR Registered Successfully!",
+            type: "success",
+          })
+        );
+
+        resetForm();
+      } catch (err) {
+        console.log("FIR error:", err);
+
+        dispatch(
+          showToast({
+            message:
+              err?.response?.data?.message ||
+              "Error submitting FIR. Please try again later.",
             type: "error",
           })
         );
@@ -160,10 +157,8 @@ const FIRRegistration = () => {
 
       <div className="main-div">
         <div className="glass-container">
-          <h2 className="register-title text-4xl my-4 text-blue-100">
-            Register FIR
-          </h2>
-          <form className="form-tag" onSubmit={formik.handleSubmit}>
+          <h2 className="text-3xl my-8 text-gray-900">Register FIR</h2>
+          <form className="form-tag mb-8" onSubmit={formik.handleSubmit}>
             {/* Aadhar Number and Name */}
             <div
               className="form-field"
@@ -307,7 +302,7 @@ const FIRRegistration = () => {
             </Button>
           </form>
         </div>
-        <div>
+        <div className="">
           <MySvgImage />
         </div>
       </div>

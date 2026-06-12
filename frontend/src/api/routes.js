@@ -11,6 +11,7 @@ export const API_ROUTES = {
 
   FIR: {
     CREATE: "/fir",
-    FETCH_ALL: "/fir",
+    FETCH_ALL: "/fir/fetchFIR",
+    FETCH_USER: "/fir/fetch-my-fir",
   },
 };

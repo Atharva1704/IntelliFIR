@@ -12,7 +12,7 @@ function LoginPage() {
 
   return (
     <div className="login-main-div">
-      <div className="glass-container">
+      <div className="glass-container bg-[#BFDDAC]">
         {/* <h1>{isRegistering ? 'Register Page' : 'Login Page'}</h1> */}
         {isRegistering ? <RegisterUser /> : <LoginUser />}
 

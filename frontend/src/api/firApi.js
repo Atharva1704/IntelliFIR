@@ -14,3 +14,14 @@ export const getAllFirs = async () => {
 
   return response.data;
 };
+
+export const getUserFirs = async (userEmail) => {
+  const response = await api.get(API_ROUTES.FIR.FETCH_USER, {
+    params: {
+      email: userEmail,
+    },
+  });
+  console.log("Get all User FIRs Response:", response.data);
+
+  return response.data;
+};

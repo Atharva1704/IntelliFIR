@@ -17,7 +17,7 @@ import MyFirs from "./components/MyFirs/MyFirs.jsx";
 function App() {
   const dispatch = useDispatch();
   const token = useSelector((state) => state.auth.token); // Ensure you're accessing the correct part of state
-  const isAuth = true; // Boolean(token && token !== '');
+  const isAuth = Boolean(token && token !== "");
 
   // Access toast state
   const { message, type, isVisible } = useSelector((state) => state.toast);

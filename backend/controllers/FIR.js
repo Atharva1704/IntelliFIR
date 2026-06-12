@@ -1,15 +1,12 @@
 // Import the Audio model if you’re storing metadata in MongoDB
 import FIR from "../models/FIR.js";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { sendToAI } from "../services/ai/index.js";
+import { getAIProvider } from "../services/ai/provider.js";
 
-// Register FIR
-
-// Controller function to register an FIR
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-
+// Register an FIR
 export const registerFIR = async (req, res) => {
   try {
-    // console.log("Processing FIR registration...");
+    console.log("Processing FIR registration...", req.body);
     const {
       aadhar_number,
       name,
@@ -24,10 +21,7 @@ export const registerFIR = async (req, res) => {
     const fir_id = `FIR${new Date()
       .toISOString()
       .replace(/[-:.TZ]/g, "")}${Math.floor(Math.random() * 1000)}`;
-    // console.log("Complaint:", complaint);
-
-    // Initialize the generative model
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+    console.log("Complaint:", complaint);
 
     // Generate the IPC section using the Gemini model
     const prompt = `For the Indian context, analyze the following incident and determine the applicable IPC sections:
@@ -39,9 +33,13 @@ export const registerFIR = async (req, res) => {
 
             Output only the text in this format, without any explanation or additional information.`;
 
-    const result = await model.generateContent(prompt);
-    const ipc_section = result.response.text().trim() || "Not Specified";
-    // console.log("IPC Section:", ipc_section);
+    const provider = getAIProvider();
+    console.log("Provider is:", provider);
+    const result = await sendToAI(provider, prompt);
+    console.log("Result from LLM", result);
+
+    const ipc_section = result || "Not Specified";
+    console.log("IPC Section:", ipc_section);
 
     // Get the current date and time
     const date = new Date().toISOString();

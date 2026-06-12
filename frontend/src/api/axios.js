@@ -1,4 +1,5 @@
 import axios from "axios";
+import store from "../redux/store";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
@@ -7,7 +8,8 @@ const api = axios.create({
 
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem("jwtToken");
+    const token = store.getState().auth?.token;
+    console.log("Token:", token);
 
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;

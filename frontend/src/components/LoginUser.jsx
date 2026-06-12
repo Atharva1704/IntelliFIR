@@ -77,7 +77,7 @@ const LoginUser = () => {
         textAlign: "center",
       }}
     >
-      <h1>Login User</h1>
+      <h1 className="text-gray-900 text-3xl mt-4 mb-8">Login User</h1>
       <form onSubmit={formik.handleSubmit}>
         <div style={{ marginBottom: "16px" }}>
           <TextField

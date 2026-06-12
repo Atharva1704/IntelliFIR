@@ -1,86 +1,128 @@
-import React from 'react';
-import { Accordion, AccordionSummary, AccordionDetails, Typography } from '@mui/material';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import Navbar from '../Navbar/Navbar';
-import './IPCDetails.css';
+import React from "react";
+import {
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+  Typography,
+  Box,
+} from "@mui/material";
+
+import { BookOpen, ChevronDown, HelpCircle } from "lucide-react";
+import Navbar from "../Navbar/Navbar";
 
 const IPCDetails = () => {
-    const ipcInfo = [
-        {
-            question: "What is IPC?",
-            answer: "The Indian Penal Code (IPC) is the main criminal code of India. It is a comprehensive code that covers all substantive aspects of criminal law. It was first enacted in 1860 and is still in force today.",
-        },
-        {
-            question: "How many sections are there in IPC?",
-            answer: "The Indian Penal Code contains 511 sections, which are divided into 23 chapters. These sections cover various offenses and their corresponding punishments.",
-        },
-        {
-            question: "What does IPC deal with?",
-            answer: "The IPC defines various criminal offenses and prescribes punishments for them. It covers offenses related to murder, theft, rape, assault, and many others.",
-        },
-        {
-            question: "What are the key sections of IPC?",
-            answer: "Some of the key sections include Section 302 (punishment for murder), Section 376 (punishment for rape), and Section 420 (cheating and dishonestly inducing delivery of property).",
-        },
-        {
-            question: "Can the IPC be amended?",
-            answer: "Yes, the IPC has been amended multiple times since its enactment. The amendments have introduced new sections and modified existing ones to adapt to evolving societal norms and criminal activity.",
-        },
-        {
-            question: "What is the role of IPC in the legal system?",
-            answer: "The IPC is used by law enforcement agencies to prosecute criminal activities. It serves as the primary tool for defining and penalizing crimes in India.",
-        },
-    ];
+  const ipcInfo = [
+    {
+      question: "What is IPC?",
+      answer:
+        "The Indian Penal Code (IPC) is the main criminal code of India. It defines criminal offenses and punishments.",
+    },
+    {
+      question: "How many sections are there in IPC?",
+      answer:
+        "IPC contains 511 sections across 23 chapters covering various criminal offenses.",
+    },
+    {
+      question: "What does IPC deal with?",
+      answer:
+        "It defines crimes such as murder, theft, rape, cheating, and assault along with punishments.",
+    },
+    {
+      question: "What are key IPC sections?",
+      answer:
+        "Important sections include 302 (murder), 376 (rape), and 420 (cheating).",
+    },
+    {
+      question: "Can IPC be amended?",
+      answer:
+        "Yes, IPC is periodically amended to reflect societal and legal changes.",
+    },
+    {
+      question: "What is its role in law enforcement?",
+      answer:
+        "IPC is the primary legal framework used to investigate and prosecute crimes.",
+    },
+  ];
 
-    return (
-        <div>
-            <Navbar />
-            <div className="ipc-container">
-                <Typography variant="h4" align="center" gutterBottom className="ipc-title">
-                    Indian Penal Code (IPC) Overview
-                </Typography>
-                <Typography variant="body1" className="ipc-content">
-                    The Indian Penal Code (IPC) is the foundation of criminal law in India. It outlines the offenses that can be committed and the punishments for those offenses. Below are some frequently asked questions related to IPC and its sections:
-                </Typography>
+  return (
+    <div className="min-h-screen ">
+      <Navbar />
 
-                {ipcInfo.map((ipc, index) => (
-                    <Accordion
-                        key={index}
-                        sx={{
-                            marginBottom: '10px',
-                            borderRadius: '8px',
-                            boxShadow: '0 4px 10px rgba(0, 0, 0, 0.1)',
-                            transition: 'box-shadow 0.3s ease',
-                            '&:hover': {
-                                boxShadow: '0 8px 20px rgba(0, 0, 0, 0.2)',
-                            },
-                        }}
-                    >
-                        <AccordionSummary
-                            expandIcon={<ExpandMoreIcon />}
-                            aria-controls={`panel${index}-content`}
-                            id={`panel${index}-header`}
-                            sx={{
-                                '& .MuiAccordionSummary-content': {
-                                    padding: '8px 50px',
-                                },
-                                '&:hover': {
-                                    backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                                },
-                            }}
-                        >
-                            <Typography variant="h6" className="accordion-summary">
-                                {ipc.question}
-                            </Typography>
-                        </AccordionSummary>
-                        <AccordionDetails className="accordion-details">
-                            <Typography>{ipc.answer}</Typography>
-                        </AccordionDetails>
-                    </Accordion>
-                ))}
-            </div>
+      <Box sx={{ maxWidth: 850, mx: "auto", px: 2, py: 6 }}>
+        {/* Header */}
+        <div className="mb-10">
+          <div className="flex items-center gap-2 justify-center mb-2">
+            <BookOpen size={20} color="#4f46e5" />
+            <h1 className="text-3xl font-semibold text-gray-900">
+              Indian Penal Code (IPC)
+            </h1>
+          </div>
+
+          <p className="text-center text-gray-500 max-w-xl mx-auto">
+            Understand the structure, purpose, and key sections of the IPC in a
+            simple format.
+          </p>
         </div>
-    );
+
+        {/* Accordions */}
+        <div className="space-y-3">
+          {ipcInfo.map((ipc, index) => (
+            <Accordion
+              key={index}
+              disableGutters
+              elevation={0}
+              sx={{
+                border: "1px solid #e5e7eb",
+                borderRadius: "10px",
+                backgroundColor: "white",
+                "&:before": { display: "none" },
+                transition: "all 0.2s ease",
+                "&:hover": {
+                  borderColor: "#d1d5db",
+                },
+              }}
+            >
+              <AccordionSummary
+                expandIcon={<ChevronDown size={18} color="#6b7280" />}
+                sx={{
+                  px: 2,
+                  py: 1.5,
+                  "& .MuiAccordionSummary-content": {
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1.5,
+                  },
+                }}
+              >
+                <HelpCircle size={18} color="#4f46e5" />
+
+                <Typography
+                  sx={{
+                    fontWeight: 500,
+                    color: "#111827",
+                  }}
+                >
+                  {ipc.question}
+                </Typography>
+              </AccordionSummary>
+
+              <AccordionDetails
+                sx={{
+                  px: 2,
+                  pb: 2,
+                  color: "#6b7280",
+                  lineHeight: 1.6,
+                  fontSize: "0.95rem",
+                }}
+              >
+                {ipc.answer}
+              </AccordionDetails>
+            </Accordion>
+          ))}
+        </div>
+      </Box>
+    </div>
+  );
 };
 
 export default IPCDetails;

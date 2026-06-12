@@ -87,7 +87,7 @@ const RegisterOfficer = () => {
 
   return (
     <div style={{ width: "30vw", margin: "0 auto", padding: "20px" }}>
-      <h1 style={{ textAlign: "center", marginBottom: "20px" }}>
+      <h1 className="text-gray-800 text-center text-3xl mt-4 mb-6">
         Register Officer
       </h1>
       <form onSubmit={formik.handleSubmit}>
